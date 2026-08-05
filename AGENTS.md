@@ -24,3 +24,9 @@ bun run check
 - **Styling**: TailwindCSS v4
 - **Adapter**: `@sveltejs/adapter-static` (for GitHub Pages)
 - **Lock file**: `bun.lock` — do not generate or commit `package-lock.json` or `yarn.lock`
+
+## Tailwind Classes
+
+**Never modify existing Tailwind CSS classes** in components unless explicitly asked.
+Existing classes are intentional and already updated to the latest Tailwind v4 standards.
+Only add new classes; do not rename, reorder, or rewrite ones already present.
