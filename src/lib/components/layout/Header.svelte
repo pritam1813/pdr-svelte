@@ -14,7 +14,7 @@
 	}
 </script>
 
-<header class="relative sticky top-0 z-200 border-b border-brand-line bg-brand-white">
+<header class="relative top-0 z-200 border-b border-brand-line bg-brand-white">
 	<div
 		class="mx-auto flex h-16 max-w-330 items-center justify-between gap-6 px-6
 		       max-[900px]:h-auto max-[900px]:flex-wrap max-[900px]:py-3"
@@ -22,7 +22,7 @@
 		<a
 			class="text-[19px] leading-none font-bold tracking-[-0.02em] no-underline"
 			href={resolve('/')}
-			aria-label="PDR, back to top"
+			aria-label="PDR home"
 			onclick={closeMenu}
 		>
 			<img src={logo} alt="PDR Logo" class="h-12.5 w-auto" />
@@ -31,7 +31,7 @@
 		<!-- Mobile Hamburger Toggle Button -->
 		<button
 			type="button"
-			class="hidden items-center justify-center p-2 text-brand-black focus:outline-none max-[900px]:flex"
+			class="hidden items-center justify-center p-2 text-brand-black focus-visible:outline-2 focus-visible:outline-brand-blue max-[900px]:flex"
 			aria-expanded={isMenuOpen}
 			aria-label="Toggle navigation menu"
 			onclick={toggleMenu}
