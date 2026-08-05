@@ -53,7 +53,7 @@
 	);
 </script>
 
-<section class={containerClass} aria-labelledby="hero-title">
+<section class={containerClass} aria-labelledby={title ? 'hero-title' : undefined}>
 	<div class="mx-auto max-w-330 px-6">
 		{#if microRowLeft || microRowRight}
 			<div
