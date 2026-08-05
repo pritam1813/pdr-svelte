@@ -27,11 +27,9 @@
 		invert:
 			'inline-flex h-12 items-center justify-center gap-2.5 border border-brand-white bg-brand-white px-[22px] text-[11px] font-semibold tracking-[0.14em] uppercase text-brand-black no-underline transition-none hover:border-brand-blue hover:bg-brand-blue hover:text-brand-white cursor-pointer',
 		direction:
-			'border-l border-brand-line pl-6 text-[11px] font-semibold tracking-[0.14em] uppercase text-brand-gray no-underline whitespace-nowrap before:mr-2.5 before:inline-block before:h-2 before:w-2 before:bg-brand-blue before:content-[\'\'] hover:text-brand-black',
-		nav:
-			'text-[11px] font-semibold tracking-[0.14em] uppercase text-brand-black no-underline hover:text-brand-blue',
-		text:
-			'font-semibold text-brand-blue no-underline hover:underline'
+			"border-l border-brand-line pl-6 text-[11px] font-semibold tracking-[0.14em] uppercase text-brand-gray no-underline whitespace-nowrap before:mr-2.5 before:inline-block before:h-2 before:w-2 before:bg-brand-blue before:content-[''] hover:text-brand-black",
+		nav: 'text-[11px] font-semibold tracking-[0.14em] uppercase text-brand-black no-underline hover:text-brand-blue',
+		text: 'font-semibold text-brand-blue no-underline hover:underline'
 	};
 
 	let combinedClass = $derived([variantClasses[variant], className].filter(Boolean).join(' '));

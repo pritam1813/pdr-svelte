@@ -48,13 +48,18 @@
 		class: className = ''
 	}: Props = $props();
 
-	let containerClass = $derived(['scroll-mt-[84px] pb-16 pt-[clamp(48px,8vw,112px)]', className].filter(Boolean).join(' '));
+	let containerClass = $derived(
+		['scroll-mt-[84px] pb-16 pt-[clamp(48px,8vw,112px)]', className].filter(Boolean).join(' ')
+	);
 </script>
 
 <section class={containerClass} aria-labelledby="hero-title">
 	<div class="mx-auto max-w-330 px-6">
 		{#if microRowLeft || microRowRight}
-			<div class="mb-12 flex flex-wrap justify-between gap-2 text-brand-gray reveal" style="--d:0ms">
+			<div
+				class="reveal mb-12 flex flex-wrap justify-between gap-2 text-brand-gray"
+				style="--d:0ms"
+			>
 				{#if microRowLeft}
 					<p
 						class="text-[11px] font-semibold tracking-[0.14em] uppercase before:mr-2.5 before:inline-block before:h-2 before:w-2 before:bg-brand-blue before:content-['']"
@@ -73,7 +78,7 @@
 		{#if title}
 			<h1
 				id="hero-title"
-				class="mb-16 text-[clamp(2rem,1rem+6vw,6rem)] font-semibold leading-[0.95] tracking-[-0.035em] reveal"
+				class="reveal mb-16 text-[clamp(2rem,1rem+6vw,6rem)] leading-[0.95] font-semibold tracking-[-0.035em]"
 				style="--d:60ms"
 			>
 				{title}
@@ -84,7 +89,7 @@
 			<div>
 				{#if description}
 					<p
-						class="max-w-[54ch] text-[clamp(1.05rem,1.4vw,1.25rem)] leading-normal reveal"
+						class="reveal max-w-[54ch] text-[clamp(1.05rem,1.4vw,1.25rem)] leading-normal"
 						style="--d:120ms"
 					>
 						{description}
@@ -92,11 +97,11 @@
 				{/if}
 
 				{#if actionsSnippet}
-					<div class="mt-8 flex flex-wrap gap-3 reveal" style="--d:180ms">
+					<div class="reveal mt-8 flex flex-wrap gap-3" style="--d:180ms">
 						{@render actionsSnippet()}
 					</div>
 				{:else if actions && actions.length > 0}
-					<div class="mt-8 flex flex-wrap gap-3 reveal" style="--d:180ms">
+					<div class="reveal mt-8 flex flex-wrap gap-3" style="--d:180ms">
 						{#each actions as action (action.label)}
 							<Link
 								variant={action.variant ?? 'default'}
@@ -119,12 +124,16 @@
 				<div class="reveal max-[900px]:max-w-140" style="--d:240ms">
 					<dl class="border-t-2 border-brand-black">
 						{#each specs as spec (spec.label)}
-							<div class="flex items-baseline justify-between gap-4 border-b border-brand-line py-3.5">
-								<dt class="text-[11px] font-semibold tracking-[0.14em] uppercase text-brand-gray">
+							<div
+								class="flex items-baseline justify-between gap-4 border-b border-brand-line py-3.5"
+							>
+								<dt class="text-[11px] font-semibold tracking-[0.14em] text-brand-gray uppercase">
 									{spec.label}
 								</dt>
 								<dd class="text-right text-[15px] font-semibold">
-									{spec.value}{#if spec.hasFootnoteMark}<span class="ml-0.5 font-bold text-brand-blue">*</span>{/if}
+									{spec.value}{#if spec.hasFootnoteMark}<span
+											class="ml-0.5 font-bold text-brand-blue">*</span
+										>{/if}
 								</dd>
 							</div>
 						{/each}
