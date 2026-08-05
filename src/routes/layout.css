@@ -1,2 +1,17 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
+
+@theme {
+	/* ── PDR Brand Palette ───────────────────────────────────────── */
+	--color-brand-white: #ffffff;
+	--color-brand-black: #0a0a0a;
+	--color-brand-line: #e6e6e6;
+	--color-brand-gray: #6f6f6f;
+	--color-brand-blue: #5371ff;
+	--color-brand-coral: #ff8362;
+	--color-brand-lime: #b7ff7e;
+}
+
+body {
+	font-family: 'Archivo Variable', sans-serif;
+}
