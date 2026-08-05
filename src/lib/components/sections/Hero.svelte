@@ -1,20 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import { Link, type LinkVariant } from '$lib/components/ui';
-
-	export interface HeroAction {
-		label: string;
-		href: string;
-		variant?: LinkVariant;
-		target?: string;
-		rel?: string;
-	}
-
-	export interface HeroSpec {
-		label: string;
-		value: string;
-		hasFootnoteMark?: boolean;
-	}
+	import { Link } from '$lib/components/ui';
+	import type { HeroAction, HeroSpec } from './hero.types.js';
 
 	interface Props {
 		microRowLeft?: string;

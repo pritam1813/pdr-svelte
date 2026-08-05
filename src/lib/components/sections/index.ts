@@ -1,1 +1,3 @@
-export { default as Hero, type HeroAction, type HeroSpec } from './Hero.svelte';
+export { default as Hero } from './Hero.svelte';
+export type { HeroAction, HeroSpec } from './hero.types.js';
+
