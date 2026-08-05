@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import type { Snippet } from 'svelte';
 	import type { HTMLAnchorAttributes } from 'svelte/elements';
 
@@ -35,7 +36,7 @@
 	let combinedClass = $derived([variantClasses[variant], className].filter(Boolean).join(' '));
 </script>
 
-<a {href} class={combinedClass} {...restProps}>
+<a href={resolve(href as Parameters<typeof resolve>[0])} class={combinedClass} {...restProps}>
 	{#if children}
 		{@render children()}
 	{/if}
