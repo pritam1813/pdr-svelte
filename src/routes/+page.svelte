@@ -1,5 +1,6 @@
 <script lang="ts">
-	import Hero from '$lib/components/sections/Hero.svelte';
+	import { Hero, Marquee } from '$lib/components/sections';
 </script>
 
 <Hero />
+<Marquee />
