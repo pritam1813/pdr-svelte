@@ -21,8 +21,8 @@
 		title = 'We turn complex business information into credible, investor-ready communication.',
 		description = 'PDR designs the documents that decide things: pitch decks, information memorandums, annual reports, and the everyday collateral that keeps a growing company looking like the business it actually is.',
 		actions = [
-			{ label: 'Start a project', href: '#contact', variant: 'primary' },
-			{ label: 'See our work', href: '#work', variant: 'default' }
+			{ label: 'Start a project', href: '/', variant: 'primary' },
+			{ label: 'See our work', href: '/', variant: 'default' }
 		],
 		specs = [
 			{ label: 'Founded', value: '3 years ago, growing fast' },
