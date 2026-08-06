@@ -16,7 +16,11 @@
 	);
 
 	let containerClass = $derived(
-		['marquee overflow-hidden border-y border-brand-black mb-12 md:mb-16', variantClasses, className]
+		[
+			'marquee overflow-hidden border-y border-brand-black mb-12 md:mb-16',
+			variantClasses,
+			className
+		]
 			.filter(Boolean)
 			.join(' ')
 	);
