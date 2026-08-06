@@ -48,12 +48,27 @@ jobs:
       - name: Check Conflicts & Auto Merge
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR_URL: ${{ github.event.pull_request.html_url }}
-          MERGEABLE: ${{ github.event.pull_request.mergeable }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
-          if [ "$MERGEABLE" = "false" ]; then
-            echo "Error: PR has merge conflicts."
+          echo "Checking mergeability for PR #$PR_NUMBER..."
+
+          # Poll for mergeability status (GitHub computes this asynchronously)
+          MERGEABLE="unknown"
+          for i in $(seq 1 10); do
+            MERGEABLE=$(gh pr view "$PR_NUMBER" --json mergeable --jq '.mergeable')
+            echo "Attempt $i: mergeable = $MERGEABLE"
+            if [ "$MERGEABLE" = "MERGEABLE" ] || [ "$MERGEABLE" = "CONFLICTING" ]; then
+              break
+            fi
+            sleep 5
+          done
+
+          if [ "$MERGEABLE" = "CONFLICTING" ]; then
+            echo "Error: PR has merge conflicts. Please resolve them before merging."
             exit 1
+          elif [ "$MERGEABLE" != "MERGEABLE" ]; then
+            echo "Warning: Could not determine mergeability (status: $MERGEABLE). Proceeding with merge attempt..."
           fi
+
           echo "Lint, check, build passed and no conflicts found. Merging PR..."
-          gh pr merge "$PR_URL" --squash --delete-branch || gh pr merge "$PR_URL" --auto --squash --delete-branch
+          gh pr merge "$PR_NUMBER" --squash --delete-branch || gh pr merge "$PR_NUMBER" --auto --squash --delete-branch
