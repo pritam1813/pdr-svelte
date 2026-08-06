@@ -65,7 +65,7 @@
 		{#if title}
 			<h1
 				id="hero-title"
-				class="reveal mb-16 text-[clamp(2rem,1rem+6vw,6rem)] leading-[0.95] font-semibold tracking-[-0.035em]"
+				class="reveal mb-10 md:mb-16 text-[clamp(2rem,1rem+6vw,6rem)] leading-[0.95] font-semibold tracking-[-0.035em]"
 				style="--d:60ms"
 			>
 				{title}
